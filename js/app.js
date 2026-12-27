@@ -9,7 +9,7 @@ import { ikon, $, blattZu, toast } from './ui.js';
 import { html } from './util.js';
 
 let bereit = false; // vor dem Laden des Lernstands darf nichts gezeichnet oder gebucht werden
-window.PS_VERSION = '1.2';
+window.PS_VERSION = '1.2.1';
 const SEITEN = {
   heute: () => A.heute(), lernen: A.lernen, thema: A.thema, ueben: (x) => (x === 'rechnen' ? A.rechnenListe() : A.ueben()), eigene: A.eigene, suche: (q) => A.suche(q ? decodeURIComponent(q) : ''), stand: A.stand, einstellungen: A.einstellungen, sync: A.sync, methode: A.methode, ports: A.ports,
   pruefung: X.uebersicht, aufgaben: X.aufgabenListe, aufgabe: X.aufgabe, simulation: X.simulation, ergebnis: X.ergebnis, originale: X.originale, original: X.original, radar: X.radar, fachgespraech: X.fachgespraech, noten: X.noten, regeln: X.regeln,
