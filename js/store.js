@@ -4,7 +4,7 @@
 import { tagNr } from './util.js';
 import { schritt } from './fsrs.js';
 
-const DBNAME = 'pruefstand';
+const DBNAME = 'bestanden';
 let db = null;
 const auf = () => new Promise((ok, nein) => {
   const r = indexedDB.open(DBNAME, 1);
@@ -31,7 +31,7 @@ export function mische(a, b) {
   return { v: 1, ev: [...m.values()].sort((x, y) => x[0] - y[0] || (x[1] < y[1] ? -1 : 1)), reg };
 }
 export function pruefe(x) {
-  if (!x || x.v !== 1 || !Array.isArray(x.ev) || typeof x.reg !== 'object' || !x.reg) throw new Error('Das ist kein Lernstand aus Prüfstand.');
+  if (!x || x.v !== 1 || !Array.isArray(x.ev) || typeof x.reg !== 'object' || !x.reg) throw new Error('Das ist kein Lernstand aus dieser App.');
   return { v: 1, ev: x.ev.filter((e) => Array.isArray(e) && Number.isFinite(e[0]) && typeof e[1] === 'string' && typeof e[2] === 'string'), reg: Object.fromEntries(Object.entries(x.reg).filter(([, r]) => r && Number.isFinite(r.t))) };
 }
 

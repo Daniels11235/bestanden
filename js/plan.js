@@ -76,9 +76,9 @@ export function tagesplan() {
   l.push({ art: 'karten', titel: 'Karten', sub: f || n ? [f && `${f} fällig`, n && `${n} neu`].filter(Boolean).join(', ') : gemacht ? `${gemacht} wiederholt` : 'Heute ist nichts fällig', min: Math.max(f || n ? 1 : 0, Math.round(f * 0.17 + n * 0.5)), fertig: !f && !n, weg: '#/karten/heute' });
   // Bei 15 bis 30 Minuten wechseln sich ab: zwei Tage neues Thema, ein Tag Prüfungsaufgabe. Ab 45 Minuten gibt es alles.
   const viel = ziel >= 45, themenTag = h % 3 !== 2, th = I.thema(p.thema), rT = S.index.rechnen[p.rechnen], au = I.aufgabe(p.aufgabe);
-  if (viel || themenTag) l.push({ art: 'thema', titel: th.titel, sub: `Thema · ${BEREICH[th.bereich].kurz}`, min: 10, fertig: S.index.gelesen[p.thema] === h, weg: '#/thema/' + p.thema });
-  if (ziel >= 30 || !themenTag) l.push({ art: 'rechnen', titel: GEN[p.rechnen].name, sub: 'Rechnen · 3 Aufgaben', min: 5, fertig: rT?.zuletzt === h && rechnenHeute(p.rechnen) >= 3, weg: `#/rechnen/${p.rechnen}/3` });
-  if (au && (viel || (ziel >= 30 && !themenTag))) l.push({ art: 'aufgabe', titel: au.titel, sub: `Prüfungsaufgabe · ${au.p} Punkte`, min: Math.round(au.p * 0.9), fertig: S.index.aufgaben[au.id]?.zuletzt === h, weg: '#/aufgabe/' + au.id });
+  if (viel || themenTag) l.push({ art: 'thema', titel: th.titel, sub: `Thema · ${BEREICH[th.bereich].kurz}`, min: 10, fertig: S.index.gelesen[p.thema] === h, weg: '#/thema/' + p.thema, f: th.bereich });
+  if (ziel >= 30 || !themenTag) l.push({ art: 'rechnen', titel: GEN[p.rechnen].name, sub: 'Rechnen · 3 Aufgaben', min: 5, fertig: rT?.zuletzt === h && rechnenHeute(p.rechnen) >= 3, weg: `#/rechnen/${p.rechnen}/3`, f: GEN[p.rechnen].bereich });
+  if (au && (viel || (ziel >= 30 && !themenTag))) l.push({ art: 'aufgabe', titel: au.titel, sub: `Prüfungsaufgabe · ${au.p} Punkte`, min: Math.round(au.p * 0.9), fertig: S.index.aufgaben[au.id]?.zuletzt === h, weg: '#/aufgabe/' + au.id, f: au.bereich });
   if (ziel >= 60 || (ziel === 30 ? themenTag : ziel < 30 && !themenTag)) l.push({ art: 'quiz', titel: 'Gemischte Fragen', sub: '10 Fragen quer durch den Stoff', min: 8, fertig: fragenGemischtHeute() >= 10, weg: '#/quiz/gemischt/heute' });
   // Ist nichts fällig, kommt erst das Thema und dann die neuen Karten dazu
   if (!f && l[1]?.art === 'thema' && !l[1].fertig && !gemacht) l.splice(0, 2, l[1], l[0]);
@@ -104,3 +104,12 @@ export function ergebnis(p) {
 }
 // Welche Punktzahl braucht der fehlende Bereich, damit gesamt „soll“ herauskommt?
 export function fehlt(p, soll) { const off = Object.keys(GEWICHT).filter((k) => p[k] == null), g = off.reduce((a, k) => a + GEWICHT[k], 0); if (!g) return null; const hab = Object.entries(GEWICHT).reduce((a, [k, x]) => a + (p[k] ?? 0) * x, 0); return (soll * 100 - hab) / g; }
+
+// Stempelheft: belohnt Dranbleiben und echte Fortschritte, nichts davon kann man verlieren
+export function stempelheft() {
+  const x = S.index, k = Object.keys(x.karten).length, fest = Object.values(x.karten).filter((c) => c.s >= 21).length, f = Object.values(x.fragen).reduce((a, q) => a + q.ok, 0), r = Object.values(x.rechnen).reduce((a, q) => a + q.ok, 0), g = Object.keys(x.gelesen).length, sim = Math.max(0, ...x.sim.map((s) => s.punkte)), std = Object.values(x.tage).reduce((a, t) => a + t.sek, 0) / 3600;
+  let best = 0, lauf = 0, vor = null; for (const d of Object.keys(x.tage).map(Number).sort((a, b) => a - b)) { const t = x.tage[d], ok = t.k + t.q >= 5 || t.sek >= 300 || t.art.has('A') || t.art.has('S'); if (!ok) continue; lauf = vor === d - 1 ? lauf + 1 : 1; vor = d; best = Math.max(best, lauf); }
+  const alle = (b) => I.vonBereich(b).every((t) => x.gelesen[t.id]);
+  return [['3 Tage', 'in Folge gelernt', best, 3], ['7 Tage', 'in Folge gelernt', best, 7], ['30 Tage', 'in Folge gelernt', best, 30], ['100 Karten', 'einmal gelernt', k, 100], ['Alle Karten', 'einmal gelernt', k, I.themen.reduce((a, t) => a + t.karten.length, 0)], ['50 Karten', 'halten drei Wochen', fest, 50], ['100 Fragen', 'richtig beantwortet', f, 100], ['50 Aufgaben', 'richtig gerechnet', r, 50], ['20 Themen', 'gelesen', g, 20], ['Netzwerke', 'alle Themen gelesen', alle('ga2') ? 1 : 0, 1], ['Systeme', 'alle Themen gelesen', alle('ga1') ? 1 : 0, 1], ['WiSo', 'alle Themen gelesen', alle('wiso') ? 1 : 0, 1], ['Bestanden', 'Simulation ab 50 Punkten', sim, 50], ['Note 1', 'Simulation ab 92 Punkten', sim, 92], ['25 Stunden', 'gelernt', Math.floor(std), 25]].map(([name, text, hat, soll]) => ({ name, text, hat: Math.min(hat, soll), soll, ok: hat >= soll }));
+}
+export const gelerntAm = (d) => { const t = S.index.tage[d]; return !!t && (t.k + t.q >= 5 || t.sek >= 300 || t.art.has('A') || t.art.has('S')); };

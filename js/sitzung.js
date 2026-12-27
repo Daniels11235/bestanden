@@ -4,7 +4,7 @@ import * as I from './inhalt.js';
 import * as P from './plan.js';
 import { html, roh, tagNr, neuerWuerfel, mz, BEREICH } from './util.js';
 import { md, mdZeile, blank } from './md.js';
-import { ikon, haken, kreuz, an, $, toast } from './ui.js';
+import { ikon, haken, kreuz, stempel, an, $, toast } from './ui.js';
 import { schritt } from './fsrs.js';
 import { GEN, feldPruefen, feldLoesung, zuZahl } from './rechnen.js';
 
@@ -17,6 +17,8 @@ an({ raus });
 export const oben = (i, n, extra = '') => html`<div class="oben ganz"><button class="rund" data-tu="raus" aria-label="Beenden">${ikon('zu')}</button><span class="fort"><i style="width:${n ? Math.round((i / n) * 100) : 0}%"></i></span>${extra}<span class="num">${i} / ${n}</span></div>`;
 const unten = (...k) => html`<div class="unten ganz"><div class="reihe">${k}</div></div>`;
 const maleHin = (h) => { sicht().innerHTML = h; window.scrollTo(0, 0); };
+// Farbe des Bereichs für die laufende Karte oder Frage
+const farbe = (th, b) => { const f = b || I.thema(th)?.bereich; if (f) sicht().dataset.f = f; else delete sicht().dataset.f; };
 const themaWort = (id) => { const t = I.thema(id); return t ? `${BEREICH[t.bereich].kurz} · ${t.titel}` : 'Eigene Karte'; };
 
 // ---------- Karten ----------
@@ -33,11 +35,10 @@ export function kartenStart(art, arg) {
 function karteZeigen() {
   if (!z.l.length) return maleHin(html`${oben(0, 0)}<div class="karte"><p class="vorn">Hier ist gerade nichts fällig.</p><p class="leise" style="margin-top:10px">Die Karten kommen wieder, kurz bevor du sie vergisst.</p></div>${unten(html`<button class="k voll" data-tu="raus">Zurück</button>`)}`);
   if (z.i >= z.l.length) return kartenEnde();
-  const k = z.l[z.i], st = P.kartenStand(k.id), h = tagNr();
+  const k = z.l[z.i], st = P.kartenStand(k.id), h = tagNr(); farbe(k.th);
   const tage = (g) => { if (g === 1) return 'gleich'; const d = P.naechsterAbstand(schritt(st || null, g, h).s); return d < 31 ? mz(d, 'Tag', 'Tage') : `${Math.round(d / 30.4)} Mon.`; };
   maleHin(html`${oben(z.i, z.l.length, z.letzte ? html`<button class="rund" data-tu="karteUndo" aria-label="Letzte Bewertung zurücknehmen">${ikon('undo')}</button>` : '')}
-    <p class="herkunft">${themaWort(k.th)}${st ? '' : ' · neu'}</p>
-    <div class="karte"><div class="vorn md">${roh(md(k.f))}</div>${z.auf ? html`<div class="hinten md">${roh(md(k.a))}</div>` : ''}</div>
+    <div class="karte bunt${z.auf ? ' auf' : ''}"><p class="herkunft">${themaWort(k.th)}${st ? '' : html`<span class="neu">neu</span>`}</p><div class="vorn md">${roh(md(k.f))}</div>${z.auf ? html`<div class="hinten md">${roh(md(k.a))}</div>` : ''}</div>
     <div class="unten ganz">${z.auf ? html`<div class="noten"><button class="n1" data-tu="karteNote|1">Nochmal<small>${tage(1)}</small></button><button data-tu="karteNote|2">Schwer<small>${tage(2)}</small></button><button class="n3" data-tu="karteNote|3">Gewusst<small>${tage(3)}</small></button><button data-tu="karteNote|4">Leicht<small>${tage(4)}</small></button></div>` : html`<div class="reihe"><button class="k voll" data-tu="karteAuf">Antwort zeigen</button></div>`}</div>`);
 }
 an({
@@ -47,7 +48,7 @@ an({
 });
 function kartenEnde() {
   const [, a, b, c, d] = z.z, n = a + b + c + d, gut = n ? Math.round(((c + d + b) / n) * 100) : 0;
-  maleHin(html`${oben(1, 1)}<div class="karte"><div class="ergebnis"><span class="gross">${z.n}</span><span class="leise">${z.n === 1 ? 'Karte' : 'Karten'} geschafft</span></div>
+  maleHin(html`${oben(1, 1)}<div class="karte"><div class="ergebnis"><span class="gross">${z.n}</span><span class="leise">${z.n === 1 ? 'Karte' : 'Karten'} geschafft</span></div>${stempel('Erledigt', gut >= 90 ? 'sitzt' : 'weiter so')}
     <p style="margin-top:14px">${gut} % gleich gewusst.${a ? ` ${mz(a, 'Mal', 'Mal')} „Nochmal“: Diese Karten kommen morgen wieder.` : ''}</p></div>${unten(html`<button class="k voll" data-tu="raus">Fertig</button>`)}`);
 }
 
@@ -97,9 +98,9 @@ function neueFrage() {
   z.f = frageVorbereiten(z.l[z.i]); z.fertig = false; z.geraten = false; frageZeigen(true);
 }
 function frageZeigen(neu) {
-  const y = scrollY, f = z.f, ok = z.fertig && frageRichtig(f);
+  const y = scrollY, f = z.f, ok = z.fertig && frageRichtig(f); farbe(f.q.th);
   sicht().innerHTML = html`${oben(z.i, z.l.length)}<p class="herkunft">${themaWort(f.q.th)}</p><div>${frageHtml(f, z.fertig)}
-    ${z.fertig ? html`<div class="warum"><div class="urteil ${ok ? 'gruen' : 'rot'}">${ok ? (z.geraten ? 'Richtig geraten' : 'Richtig') : 'Falsch'}</div><div class="md">${roh(md(f.q.w))}</div><p style="margin-top:12px"><a href="#/thema/${f.q.th}">Thema nachlesen</a></p></div>` : html`<label class="geraten"><input type="checkbox" id="geraten" ${z.geraten ? 'checked' : ''}>Ich habe geraten</label>`}</div>
+    ${z.fertig ? html`<div class="warum"><div class="urteil ${ok ? 'gruen' : 'rot'}">${ok ? (z.geraten ? 'Richtig geraten' : z.reihe >= 3 ? `Richtig, ${z.reihe} in Folge` : 'Richtig') : 'Falsch'}</div><div class="md">${roh(md(f.q.w))}</div><p style="margin-top:12px"><a href="#/thema/${f.q.th}">Thema nachlesen</a></p></div>` : html`<label class="geraten"><input type="checkbox" id="geraten" ${z.geraten ? 'checked' : ''}>Ich habe geraten</label>`}</div>
     ${unten(z.fertig ? html`<button class="k voll" data-tu="quizWeiter">Weiter</button>` : html`${f.q.typ === 'zahl' ? html`<button class="k schmal" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button>` : ''}<button class="k voll" data-tu="quizPruefen" ${beantwortet(f) ? '' : 'disabled'}>Prüfen</button>`)}`;
   if (neu) { window.scrollTo(0, 0); if (['zahl', 'text'].includes(f.q.typ) && matchMedia('(hover:hover)').matches) $('#eingabe').focus(); } else window.scrollTo(0, y);
   if (z.fertig) $('.warum').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
@@ -110,22 +111,22 @@ const malen = () => (z ? frageZeigen() : neuMalen?.()), jetztF = () => z?.f || n
 an({
   wahl: (i) => { const f = jetztF(), n = +i; if (!f) return; if (f.q.mehr) f.gew = f.gew.includes(n) ? f.gew.filter((x) => x !== n) : [...f.gew, n]; else f.gew = [n]; malen(); },
   reihe: (i) => { const f = jetztF(), n = +i; if (!f) return; f.gew = f.gew.includes(n) ? f.gew.slice(0, f.gew.indexOf(n)) : [...f.gew, n]; malen(); },
-  quizPruefen: () => { if (!z || z.fertig || !beantwortet(z.f)) return; z.fertig = true; const ok = frageRichtig(z.f); S.merke('Q', z.f.q.id, ok ? 1 : 0, z.geraten ? 1 : 0); if (ok) z.ok++; else z.falsch.push(z.f.q); frageZeigen(); },
+  quizPruefen: () => { if (!z || z.fertig || !beantwortet(z.f)) return; z.fertig = true; const ok = frageRichtig(z.f); S.merke('Q', z.f.q.id, ok ? 1 : 0, z.geraten ? 1 : 0); if (ok) z.ok++; else z.falsch.push(z.f.q); z.reihe = ok && !z.geraten ? (z.reihe || 0) + 1 : 0; frageZeigen(); },
   quizWeiter: () => { z.i++; neueFrage(); },
 });
 document.addEventListener('input', (e) => { const f = jetztF(); if (e.target.id === 'eingabe' && f) { f.ein = e.target.value; const b = $('[data-tu="quizPruefen"]'); if (b) b.disabled = !beantwortet(f); neuMalen?.eingabe?.(); } });
 document.addEventListener('change', (e) => { const f = jetztF(); if (e.target.dataset.paar && f) { f.paare[e.target.dataset.paar] = e.target.value; const b = $('[data-tu="quizPruefen"]'); if (b) b.disabled = !beantwortet(f); neuMalen?.eingabe?.(); } if (e.target.id === 'geraten' && z) z.geraten = e.target.checked; });
 function quizEnde() {
   const n = z.l.length, th = [...new Set(z.falsch.map((q) => q.th))];
-  maleHin(html`${oben(n, n)}<div class="karte"><div class="ergebnis"><span class="gross">${z.ok}</span><span class="leise">von ${n} richtig</span></div>
+  maleHin(html`${oben(n, n)}<div class="karte"><div class="ergebnis"><span class="gross">${z.ok}</span><span class="leise">von ${n} richtig</span></div>${z.ok === n ? stempel('Fehlerfrei', `${n} von ${n}`) : ''}
     ${th.length ? html`<p style="margin:18px 0 8px;font-weight:600">Schau dir das noch einmal an:</p><ul class="md">${th.slice(0, 5).map((t) => html`<li><a href="#/thema/${t}">${I.thema(t).titel}</a></li>`)}</ul><p class="leise klein" style="margin-top:12px">Die falschen Fragen liegen jetzt im Fehlerheft.</p>` : html`<p style="margin-top:14px">Alles richtig. Das Thema sitzt.</p>`}</div>${unten(html`<button class="k voll" data-tu="raus">Fertig</button>`)}`);
 }
 
 // ---------- Rechnen ----------
 export function rechnenStart(id, n) { z = { art: 'rechnen', id, n: +n || 0, i: 0, ok: 0, zurueck: n ? '#/heute' : '#/ueben/rechnen' }; neueAufgabe(); }
 function neueAufgabe() {
-  if (z.n && z.i >= z.n) return maleHin(html`${oben(z.n, z.n)}<div class="karte"><div class="ergebnis"><span class="gross">${z.ok}</span><span class="leise">von ${z.n} richtig</span></div><p style="margin-top:14px">${z.ok === z.n ? 'Alles richtig gerechnet.' : 'Rechne die Schritte aus dem Lösungsweg einmal von Hand nach, dann klappt es beim nächsten Mal.'}</p></div>${unten(html`<button class="k" data-tu="rechnenMehr">Noch eine</button>`, html`<button class="k voll" data-tu="raus">Fertig</button>`)}`);
-  const id = z.id === 'alle' ? neuerWuerfel().aus(Object.keys(GEN)) : z.id; z.g = id; z.a = GEN[id].neu(neuerWuerfel()); z.ein = z.a.felder.map(() => ''); z.fertig = false; rechnenZeigen(); window.scrollTo(0, 0);
+  if (z.n && z.i >= z.n) return maleHin(html`${oben(z.n, z.n)}<div class="karte"><div class="ergebnis"><span class="gross">${z.ok}</span><span class="leise">von ${z.n} richtig</span></div>${z.ok === z.n ? stempel('Fehlerfrei', 'nachgerechnet') : ''}<p style="margin-top:14px">${z.ok === z.n ? 'Alles richtig gerechnet.' : 'Rechne die Schritte aus dem Lösungsweg einmal von Hand nach, dann klappt es beim nächsten Mal.'}</p></div>${unten(html`<button class="k" data-tu="rechnenMehr">Noch eine</button>`, html`<button class="k voll" data-tu="raus">Fertig</button>`)}`);
+  const id = z.id === 'alle' ? neuerWuerfel().aus(Object.keys(GEN)) : z.id; z.g = id; z.a = GEN[id].neu(neuerWuerfel()); farbe(null, GEN[id].bereich); z.ein = z.a.felder.map(() => ''); z.fertig = false; rechnenZeigen(); window.scrollTo(0, 0);
 }
 function rechnenZeigen() {
   const a = z.a, gut = z.fertig && a.felder.every((f, i) => feldPruefen(f, z.ein[i])), y = scrollY;

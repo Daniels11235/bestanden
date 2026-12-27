@@ -11,6 +11,7 @@ const I = {
   zu: '<path d="M6 6l12 12M18 6 6 18"/>', zurueck: '<path d="M14.500 5.500 8 12l6.500 6.500"/>', vor: '<path d="M9.500 5.500 16 12l-6.500 6.500"/>',
   undo: '<path d="M8 5 4 9l4 4M4 9h10a5.500 5.500 0 0 1 0 11H9"/>', sync: '<path d="M19.500 9A8 8 0 0 0 5 8M4.500 4v4.300h4.300M4.500 15A8 8 0 0 0 19 16M19.500 20v-4.300h-4.300"/>',
   uhr: '<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.300 2"/>', rechner: '<path d="M6 3.500h12v17H6zM9 7h6M9 11.500h.01M12 11.500h.01M15 11.500h.01M9 14.500h.01M12 14.500h.01M15 14.500h.01M9 17.500h.01M12 17.500h.01M15 17.500h.01"/>',
+  flamme: '<path d="M12 3c.6 3.200 4.800 5 4.800 10.200A4.900 4.900 0 0 1 12 18.300a4.900 4.900 0 0 1-4.800-5.100c0-2 .9-3.300 1.900-4.300.2 1.300.8 2 1.500 2.300C10.300 8 10.700 5 12 3zM8 21h8"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', ton: '<path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11"/>', kopie: '<path d="M8.500 8.500h11v11h-11zM5.500 15.500h-1v-11h11v1"/>', stift: '<path d="m5 19 .8-3.700L16.300 4.800a1.500 1.500 0 0 1 2.100 0l.8.8a1.500 1.500 0 0 1 0 2.100L8.700 18.200z"/>',
 };
 export const ikon = (n) => roh(`<svg class="ik" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`);
@@ -43,9 +44,13 @@ an({ jaSagen: () => { blattZu(); jaFn?.(); } });
 document.addEventListener('click', (e) => { if (e.target.id === 'blatt') blattZu(); });
 
 export const balken = (x, wort) => html`<span class="balken" role="img" aria-label="${wort || Math.round(x * 100) + ' Prozent'}"><i style="width:${Math.round(x * 100)}%"></i></span>`;
-export const kopf = (titel, { zurueck, rechts, unter } = {}) => html`<header class="kopf">${zurueck ? html`<a class="rueck" href="${zurueck[1]}">${ikon('zurueck')}${zurueck[0]}</a>` : ''}<div class="kz"><h1>${titel}</h1>${rechts || ''}</div>${unter ? html`<p class="unter">${unter}</p>` : ''}</header>`;
+// Ring mit Prozentzahl für den Korrekturrand
+export const ring = (x, wort) => { const p = Math.round(x * 100); return html`<span class="ring" role="img" aria-label="${wort || p + ' Prozent'}"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17"/>${p ? html`<circle class="w" cx="20" cy="20" r="17" pathLength="100" stroke-dasharray="${p} 100"/>` : ''}</svg><b>${p}</b></span>`; };
+export const punkt = (b) => html`<i class="punkt" data-f="${b}"></i>`;
+export const stempel = (gross, klein) => html`<div class="stempel"><b>${gross}</b>${klein ? html`<span>${klein}</span>` : ''}</div>`;
+export const kopf = (titel, { zurueck, rechts, unter, band } = {}) => html`<header class="kopf${band != null ? ' band ganz' : ''}">${band ? html`<span class="br">${band}</span>` : ''}${zurueck ? html`<a class="rueck" href="${zurueck[1]}">${ikon('zurueck')}${zurueck[0]}</a>` : ''}<div class="kz"><h1>${titel}</h1>${rechts || ''}</div>${unter ? html`<p class="unter">${unter}</p>` : ''}</header>`;
 // Eine Zeile mit Eintrag im Korrekturrand
-export const zeile = ({ weg, tut, titel, sub, rand, art = '', vorn }) => { const i = html`${vorn || ''}<span class="zt"><b>${titel}</b>${sub ? html`<small>${sub}</small>` : ''}</span><span class="zr">${rand ?? ''}</span>`; return weg ? html`<a class="zeile ${art}" href="${weg}">${i}</a>` : tut ? html`<button class="zeile ${art}" data-tu="${tut}">${i}</button>` : html`<div class="zeile ${art}">${i}</div>`; };
+export const zeile = ({ weg, tut, titel, sub, rand, art = '', f }) => { const i = html`<span class="zt"><b>${f ? punkt(f) : ''}${titel}</b>${sub ? html`<small>${sub}</small>` : ''}</span><span class="zr">${rand ?? ''}</span>`; return weg ? html`<a class="zeile ${art}" href="${weg}">${i}</a>` : tut ? html`<button class="zeile ${art}" data-tu="${tut}">${i}</button>` : html`<div class="zeile ${art}">${i}</div>`; };
 export const kopieren = async (t, wort = 'Kopiert') => { try { await navigator.clipboard.writeText(t); toast(wort); } catch { blatt('Zum Kopieren', html`<textarea class="feld hoch" readonly>${t}</textarea>`); } };
 export async function datei(name, text, typ = 'application/json') {
   const f = new File([text], name, { type: typ });

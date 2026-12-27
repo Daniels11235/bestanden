@@ -1,5 +1,5 @@
 {
-  "name": "Prüfstand", "short_name": "Prüfstand", "lang": "de", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
+  "name": "Bestanden", "short_name": "Bestanden", "lang": "de", "id": "./", "start_url": "./", "scope": "./", "display": "standalone",
   "description": "Lern-App für die IHK-Abschlussprüfung Teil 2, Fachinformatiker Systemintegration",
   "background_color": "#ffffff", "theme_color": "#ffffff", "categories": ["education"],
   "icons": [

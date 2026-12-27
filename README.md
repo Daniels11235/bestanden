@@ -1,10 +1,10 @@
-![Prüfstand: Lern-App für die Abschlussprüfung Teil 2, Fachinformatiker Systemintegration](icons/cover.png)
+![Bestanden: Lern-App für die Abschlussprüfung Teil 2, Fachinformatiker Systemintegration](icons/cover.png)
 
-# Prüfstand
+# Bestanden
 
-Lern-App für die IHK-Abschlussprüfung Teil 2, Fachinformatiker Systemintegration. Läuft auf iPhone, iPad und Mac, auch ohne Internet.
+`sudo bestehen` · Lern-App für die IHK-Abschlussprüfung Teil 2, Fachinformatiker Systemintegration. Läuft auf iPhone, iPad und Mac, auch ohne Internet.
 
-**App öffnen: https://daniels11235.github.io/pruefstand/**
+**App öffnen: https://daniels11235.github.io/bestanden/**
 
 ## Installieren
 - **iPhone, iPad:** Seite in Safari öffnen, Teilen, „Zum Home-Bildschirm“

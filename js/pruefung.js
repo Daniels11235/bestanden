@@ -4,7 +4,7 @@ import * as I from './inhalt.js';
 import * as P from './plan.js';
 import { html, roh, BEREICH, note, notenwort, zahl, mz, dKurz, tagNr, neuerWuerfel, klemme, mittel } from './util.js';
 import { md, mdZeile } from './md.js';
-import { ikon, haken, an, $, toast, zeile, kopf, frageNach, kopieren, blatt, blattZu, balken } from './ui.js';
+import { ikon, haken, stempel, an, $, toast, zeile, kopf, frageNach, kopieren, blatt, blattZu, balken } from './ui.js';
 import { frageVorbereiten, frageHtml, frageRichtig, frageAnteil, beantwortet, beiFrage } from './sitzung.js';
 
 export const PRUEFUNGEN = [['S26', 'Sommer 2026'], ['W25', 'Winter 2025/26'], ['S25', 'Sommer 2025'], ['W24', 'Winter 2024/25'], ['S24', 'Sommer 2024'], ['W23', 'Winter 2023/24'], ['S23', 'Sommer 2023'], ['W22', 'Winter 2022/23'], ['S22', 'Sommer 2022'], ['W21', 'Winter 2021/22']];
@@ -14,9 +14,9 @@ export const saetze = (b) => [...new Set(I.aufgaben.filter((a) => a.bereich === 
 // ---------- Übersicht ----------
 export function uebersicht() {
   const best = (b) => { const l = S.index.sim.filter((x) => x.bereich === b); return l.length ? l.at(-1).punkte : null; }, off = S.lokal.sim;
-  return { titel: 'Prüfung', h: html`${kopf('Prüfung', { unter: 'Unter echten Bedingungen üben. Rechts steht dein letztes Ergebnis.' })}
+  return { titel: 'Prüfung', f: 'pruefung', h: html`${kopf('Prüfung', { unter: 'Unter echten Bedingungen üben. Rechts steht dein letztes Ergebnis.', band: '' })}
     ${off ? html`<div class="liste" style="margin-bottom:26px">${zeile({ weg: '#/simulation', titel: `${BEREICH[off.b].kurz} weitermachen`, sub: off.phase === 'korrektur' ? 'Wartet auf deine Korrektur' : 'Läuft gerade', rand: ikon('vor'), art: 'dran' })}</div>` : ''}
-    <h2>Simulation</h2><div class="liste">${['ga1', 'ga2', 'wiso'].map((b) => zeile({ tut: `simWahl|${b}`, titel: BEREICH[b].lang, sub: `${BEREICH[b].min} Minuten · ${b === 'wiso' ? '30 Fragen' : '4 Aufgaben, 100 Punkte'}`, rand: best(b) == null ? ikon('vor') : html`<span>${zahl(best(b), 0)}<small>Punkte</small></span>` }))}</div>
+    <h2>Simulation</h2><div class="liste">${['ga1', 'ga2', 'wiso'].map((b) => zeile({ tut: `simWahl|${b}`, titel: BEREICH[b].lang, f: b, sub: `${BEREICH[b].min} Minuten · ${b === 'wiso' ? '30 Fragen' : '4 Aufgaben, 100 Punkte'}`, rand: best(b) == null ? ikon('vor') : html`<span>${zahl(best(b), 0)}<small>Punkte</small></span>` }))}</div>
     <h2 class="ab">Einzeln üben</h2><div class="liste">
       ${zeile({ weg: '#/aufgaben', titel: 'Prüfungsaufgaben', sub: 'Mit Punkten und Musterlösung', rand: html`<span>${Object.keys(S.index.aufgaben).length}<small>von ${I.aufgaben.length}</small></span>` })}
       ${zeile({ weg: '#/originale', titel: 'Alte IHK-Prüfungen', sub: 'Mit Timer schreiben, Punkte eintragen', rand: html`<span>${Object.keys(S.index.orig).length}<small>von ${PRUEFUNGEN.length * 3}</small></span>` })}
@@ -30,7 +30,7 @@ export function uebersicht() {
 // ---------- Aufgaben ----------
 export function aufgabenListe(b = 'ga1') {
   const l = I.aufgaben.filter((a) => a.bereich === b);
-  return { titel: 'Prüfungsaufgaben', h: html`${kopf('Prüfungsaufgaben', { zurueck: ['Prüfung', '#/pruefung'], unter: 'Alle Aufgaben sind neu geschrieben, im Stil und Umfang der IHK.' })}
+  return { titel: 'Prüfungsaufgaben', f: b, h: html`${kopf('Prüfungsaufgaben', { zurueck: ['Prüfung', '#/pruefung'], unter: 'Alle Aufgaben sind neu geschrieben, im Stil und Umfang der IHK.' })}
     <nav class="reiter ganz">${['ga1', 'ga2'].map((x) => html`<a href="#/aufgaben/${x}" ${x === b ? 'aria-current="page"' : ''}>${BEREICH[x].name}</a>`)}</nav>
     <div class="liste">${l.map((a) => { const s = S.index.aufgaben[a.id]; return zeile({ weg: '#/aufgabe/' + a.id, titel: a.titel, sub: a.themen.map((t) => I.thema(t).titel).join(', '), rand: s ? html`<span class="rot">${zahl(s.punkte, 1)}<small>von ${a.p}</small></span>` : html`<span>${a.p}<small>Punkte</small></span>`, art: s ? 'fertig' : '' }); })}</div>` };
 }
@@ -49,7 +49,7 @@ export function aufgabe(id) {
   const a = I.aufgabe(id); if (!a) return aufgabenListe();
   if (u?.a !== a) u = { a, ant: { ...(S.lokal.entwurf?.[id] || {}) }, krit: {}, loes: false, fertig: false };
   const s = a.teile.reduce((x, t) => x + kritSumme(t, u.krit[t.id]), 0);
-  return { titel: a.titel, sitzung: true, lernt: true, h: html`<div class="oben ganz"><a class="rund" href="${woher(a)}" aria-label="Schließen">${ikon('zu')}</a><span style="flex:1"></span><button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button></div>
+  return { titel: a.titel, f: a.bereich, sitzung: true, lernt: true, h: html`<div class="oben ganz"><a class="rund" href="${woher(a)}" aria-label="Schließen">${ikon('zu')}</a><span style="flex:1"></span><button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button></div>
     ${kopf(a.titel, { unter: `${BEREICH[a.bereich].kurz} · etwa ${Math.round(a.p * 0.9)} Minuten` })}<div class="md">${roh(md(a.lage))}</div>
     ${a.teile.map((t) => teilHtml(a, t, u.ant[t.id], u.krit[t.id], u.loes, a.id))}
     ${u.loes ? html`<p><button class="k leise" data-tu="fuerClaude|${a.id}">${ikon('kopie')} Antworten von Claude prüfen lassen</button></p>` : ''}
@@ -100,11 +100,11 @@ export function simulation() {
   const obenH = (m) => html`<div class="oben ganz"><a class="rund" href="#/pruefung" aria-label="Verlassen, die Zeit läuft weiter">${ikon('zu')}</a><span class="num uhr" id="uhr" data-ende="${s.ende}" style="flex:1;text-align:left;margin-left:12px">${uhr(rest)}</span>${m}</div>`;
   if (s.fr) {
     const f = { ...s.fr[s.i], q: I.frage(s.fr[s.i].id) };
-    return { titel: 'Simulation', sitzung: true, lernt: true, h: html`${obenH(html`<button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button><button class="k leise num" data-tu="simListe">${s.i + 1} von ${s.fr.length}</button>`)}<div style="padding-top:12px">${frageHtml(f, false)}</div>
+    return { titel: 'Simulation', f: s.b, sitzung: true, lernt: true, h: html`${obenH(html`<button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button><button class="k leise num" data-tu="simListe">${s.i + 1} von ${s.fr.length}</button>`)}<div style="padding-top:12px">${frageHtml(f, false)}</div>
       <div class="unten ganz"><div class="reihe"><button class="k" data-tu="simPos|-1" ${s.i ? '' : 'disabled'}>Zurück</button>${s.i < s.fr.length - 1 ? html`<button class="k voll" data-tu="simPos|1">Weiter</button>` : html`<button class="k voll" data-tu="simAbgeben">Abgeben</button>`}</div></div>` };
   }
   const kor = s.phase === 'korrektur', pt = s.a.reduce((x, id) => x + I.aufgabe(id).teile.reduce((y, t) => y + kritSumme(t, s.krit[id]?.[t.id]), 0), 0);
-  return { titel: 'Simulation', sitzung: true, lernt: true, h: html`${kor ? html`<div class="oben ganz"><a class="rund" href="#/pruefung" aria-label="Später weiter">${ikon('zu')}</a><span style="flex:1;margin-left:12px;font-weight:600">Korrigieren</span></div>` : obenH(html`<button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button>`)}
+  return { titel: 'Simulation', f: s.b, sitzung: true, lernt: true, h: html`${kor ? html`<div class="oben ganz"><a class="rund" href="#/pruefung" aria-label="Später weiter">${ikon('zu')}</a><span style="flex:1;margin-left:12px;font-weight:600">Korrigieren</span></div>` : obenH(html`<button class="rund" data-tu="rechner" aria-label="Taschenrechner">${ikon('rechner')}</button>`)}
     ${kor ? html`<p class="leise">Sei streng: Punkte gibt es nur für das, was wirklich dasteht. Zweimal tippen heißt halb richtig.</p>` : ''}
     ${s.a.map((id, n) => { const a = I.aufgabe(id); return html`<h2 class="${n ? 'ab' : ''}">${n + 1}. Aufgabe: ${a.titel}</h2><div class="md" style="padding-bottom:14px">${roh(md(a.lage))}</div>${a.teile.map((t) => teilHtml(a, t, s.ant[id + '|' + t.id], s.krit[id]?.[t.id], kor, id))}${kor ? html`<p><button class="k leise" data-tu="fuerClaude|${id}">${ikon('kopie')} Von Claude prüfen lassen</button></p>` : ''}`; })}
     <div class="unten ganz"><div class="reihe">${kor ? html`<span style="flex:1"><b class="rot num">${zahl(pt, 1)}</b> Punkte</span><button class="k voll" data-tu="simFertig">Ergebnis</button>` : html`<button class="k voll" data-tu="simAbgeben">Abgeben und korrigieren</button>`}</div></div>` };
@@ -116,7 +116,7 @@ setInterval(() => { const o = $('#uhr'); if (!o) return; const r = (+o.dataset.e
 export function ergebnis() {
   const s = S.lokal.simLetzt; if (!s) return uebersicht(); const p = s.punkte, n = note(p), falsch = s.fr ? s.fr.map((f) => ({ ...f, q: I.frage(f.id) })).filter((f) => !frageRichtig(f)) : [];
   const schwach = s.a ? s.a.map((id) => I.aufgabe(id)).map((a) => ({ a, q: a.teile.reduce((y, t) => y + kritSumme(t, s.krit[a.id]?.[t.id]), 0) / a.p })).sort((x, y) => x.q - y.q) : [];
-  return { titel: 'Ergebnis', h: html`${kopf(BEREICH[s.b].lang, { zurueck: ['Prüfung', '#/pruefung'] })}<div class="ergebnis"><span class="gross rot">${zahl(p, 1)}</span><span>von 100 Punkten<br><b>Note ${n}, ${notenwort[n]}</b></span></div>
+  return { titel: 'Ergebnis', f: s.b, h: html`${kopf(BEREICH[s.b].lang, { zurueck: ['Prüfung', '#/pruefung'] })}${p >= 50 ? stempel(p >= 92 ? 'Sehr gut' : 'Bestanden', `Note ${n}`) : ''}<div class="ergebnis"><span class="gross rot">${zahl(p, 1)}</span><span>von 100 Punkten<br><b>Note ${n}, ${notenwort[n]}</b></span></div>
     <p style="margin-top:14px">${p >= 50 ? (p >= 81 ? 'Stark. So kann der Prüfungstag kommen.' : 'Bestanden wäre das. Die Lücken unten bringen dich weiter.') : 'Das reicht noch nicht. Gut, dass es jetzt auffällt und nicht am Prüfungstag.'}</p>
     ${schwach.length ? html`<h2 class="ab">Nach Aufgaben</h2><div class="liste">${schwach.map(({ a, q }) => zeile({ weg: '#/thema/' + a.themen[0], titel: a.titel, sub: 'Nachlesen: ' + I.thema(a.themen[0]).titel, rand: html`<span class="rot">${Math.round(q * 100)} %</span>` }))}</div>` : ''}
     ${falsch.length ? html`<h2 class="ab">Falsch beantwortet</h2>${falsch.map((f) => html`<div class="teil">${frageHtml(f, true)}<div class="warum md">${roh(md(f.q.w))}</div></div>`)}` : ''}` };
@@ -142,7 +142,7 @@ an({
 // ---------- Themenradar ----------
 export function radar(b = 'ga2') {
   const l = I.vonBereich(b).sort((x, y) => y.radar.length - x.radar.length), pr = PRUEFUNGEN.map((x) => x[0]).filter((k) => l.some((t) => t.radar.includes(k)));
-  return { titel: 'Themenradar', rand: false, h: html`${kopf('Themenradar', { zurueck: ['Prüfung', '#/pruefung'], unter: 'Ausgewertet aus zehn alten Prüfungen für Systemintegration. Häufige Themen zuerst lernen, aber seltene nicht streichen: Jede Prüfung bringt auch etwas Neues.' })}
+  return { titel: 'Themenradar', f: b, rand: false, h: html`${kopf('Themenradar', { zurueck: ['Prüfung', '#/pruefung'], unter: 'Ausgewertet aus zehn alten Prüfungen für Systemintegration. Häufige Themen zuerst lernen, aber seltene nicht streichen: Jede Prüfung bringt auch etwas Neues.' })}
     <nav class="reiter ganz" style="margin-left:0">${['ga2', 'ga1', 'wiso'].map((x) => html`<a href="#/radar/${x}" ${x === b ? 'aria-current="page"' : ''}>${BEREICH[x].name}</a>`)}</nav>
     <div class="tw"><table class="radar"><thead><tr><th>Thema</th><th></th>${pr.map((k) => html`<th>${k}</th>`)}</tr></thead><tbody>${l.map((t) => html`<tr><td><a href="#/thema/${t.id}">${t.titel}</a></td><td>${t.radar.length}×</td>${pr.map((k) => html`<td><i class="${t.radar.includes(k) ? '' : 'nein'}" title="${t.radar.includes(k) ? 'kam dran' : 'kam nicht dran'}"></i></td>`)}</tr>`)}</tbody></table></div>
     <p class="leise klein" style="margin-top:14px">S = Sommer, W = Winter, die neueste Prüfung steht links. Ein Kästchen heißt: Das Thema war Gegenstand mindestens einer Teilaufgabe.</p>` };

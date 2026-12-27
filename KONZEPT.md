@@ -6,9 +6,13 @@ Azubis zum Fachinformatiker Systemintegration, die sich neben Arbeit und Berufss
 Die App beantwortet deshalb jeden Tag eine Frage: **Was mache ich heute?** Ein kurzer Plan, ein Knopf, fertig in rund 30 Minuten.
 
 ## Name und Bild
-Ein Prüfstand ist die Anlage, auf der Technik vor dem Einsatz getestet wird. Im Wort steckt außerdem dein Stand vor der Prüfung.
+**Bestanden** ist das Ziel, schon beim Öffnen. Das Motto dazu versteht, wer Systeme integriert: `sudo bestehen`.
 
-Das Design kommt vom Prüfungsbogen: weißes Blatt, blaue Tinte für eigene Eingaben, rechts der Korrekturrand. Dort stehen überall die Zahlen: Minuten im Tagesplan, Punkte bei Aufgaben, Prozent bei Themen. Rot ist der Korrektur vorbehalten. Erledigtes bekommt einen Haken mit dem Rotstift.
+Das Design kommt vom Prüfungsbogen: Blatt, Tinte für eigene Eingaben, rechts der Korrekturrand. Dort stehen überall die Zahlen: Minuten im Tagesplan, Punkte bei Aufgaben, Prozent bei Themen. Rot ist der Korrektur vorbehalten. Erledigtes bekommt einen Haken mit dem Rotstift.
+
+Farbe hat eine Aufgabe: Jeder Bereich hat seine eigene, wie Register in einem Ordner. Netzwerke blau, Systeme petrol, WiSo orange, Projekt violett. So sieht man auf einen Blick, wo man ist.
+
+Motivation kommt aus sichtbarem Fortschritt: Tagesziel mit Etappen, eine Serie, Ringe je Thema und ein Stempelheft. Gesammelte Stempel kann man nicht verlieren, niemand wird für eine Pause bestraft.
 
 Drei Ausführungen zur Wahl, jede hell und dunkel: **Bogen** (Standard), **Heft** (warmes Papier, Buchschrift), **Konsole** (Festbreite). Dazu vier App-Icons: Rand, Tinte, Eins, Rack.
 

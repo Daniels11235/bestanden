@@ -20,20 +20,20 @@ export async function verschluesseln(obj, key) {
 }
 export async function entschluesseln(text, key) {
   const [v, iv, c] = text.trim().split('.');
-  if (v !== 'PS1' || !c) throw new Error('Die Datei im Repo stammt nicht aus Prüfstand.');
+  if (v !== 'PS1' || !c) throw new Error('Die Datei im Repo stammt nicht aus dieser App.');
   let klein;
   try { klein = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(iv) }, await schluessel(key), unb64(c))); }
   catch { throw new Error('Der Schlüssel passt nicht. Koppel dieses Gerät neu mit dem Code vom anderen Gerät.'); }
   return JSON.parse(new TextDecoder().decode(await strom(klein, new DecompressionStream('gzip'))));
 }
 
-export const kopplung = (z) => 'PRUEFSTAND-' + url64(b64(new TextEncoder().encode(JSON.stringify([z.repo, z.token, z.key]))));
+export const kopplung = (z) => 'BESTANDEN-' + url64(b64(new TextEncoder().encode(JSON.stringify([z.repo, z.token, z.key]))));
 export function kopplungLesen(t) {
-  const m = /PRUEFSTAND-([\w-]+)/.exec(t || ''); if (!m) throw new Error('Das ist kein Kopplungscode.');
+  const m = /BESTANDEN-([\w-]+)/.exec(t || ''); if (!m) throw new Error('Das ist kein Kopplungscode.');
   try { const [repo, token, key] = JSON.parse(new TextDecoder().decode(unb64(vonUrl64(m[1])))); if (!repo || !token || !key) throw 0; return { repo, token, key }; }
   catch { throw new Error('Der Kopplungscode ist unvollständig. Kopier ihn noch einmal ganz.'); }
 }
-export const tokenLink = (name) => `https://github.com/settings/personal-access-tokens/new?name=Pr%C3%BCfstand&description=${encodeURIComponent(`Abgleich der Lern-App, nur für das Repo ${name}`)}&expires_in=240&contents=write`;
+export const tokenLink = (name) => `https://github.com/settings/personal-access-tokens/new?name=Bestanden&description=${encodeURIComponent(`Abgleich der Lern-App, nur für das Repo ${name}`)}&expires_in=240&contents=write`;
 
 async function ruf(z, pfad, o = {}) {
   let r;
