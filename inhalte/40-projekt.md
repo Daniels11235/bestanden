@@ -166,7 +166,7 @@ A: Hinein: Netzplan, Testprotokolle, Konfigurationsauszüge, Kundendokumentation
 ? Welche Formulierung überzeugt Prüfer?
 + „Gewählt wurde Lösung B, weil sie als einzige offline arbeitet und 30 % weniger kostet.“
 - „Lösung B ist die beste auf dem Markt und wird von sehr vielen Unternehmen eingesetzt.“
-- „Lösung B ist die beste auf dem Markt.“
+- „Lösung B hat mir persönlich im Test am besten gefallen.“
 - „Lösung B wurde installiert, weil der Betrieb sie schon immer so verwendet hat.“
 = Entscheidung plus nachprüfbarer Grund.
 ?> Bringe die Abschnitte der Doku in eine sinnvolle Reihenfolge.
@@ -303,7 +303,7 @@ A: Erkennung durch Monitoring, Ersatz oder Restore, geschätzte Dauer (RTO), mö
 @fragen
 ? Was ist die beste Antwort auf eine Frage, die du nicht sicher weißt?
 + „Das weiß ich nicht sicher. Ich würde zuerst das Log prüfen und dann …“
-- „Das kam in der Berufsschule nicht dran.“
+- „Können wir bitte zur nächsten Frage gehen?“
 - „Das kam in der Berufsschule nicht dran, und im Betrieb auch nicht.“
 - schnell eine Vermutung als sichere Tatsache hinstellen und weiterreden
 = Der Lösungsweg zeigt, wie du arbeitest. Geratenes fällt bei der Nachfrage auf.

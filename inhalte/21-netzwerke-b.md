@@ -70,7 +70,7 @@ A: Am Client ist ein öffentlicher DNS-Server eingetragen, der interne Namen nic
 ? In der Zone steht `ftp CNAME firma.de.`, der FTP-Dienst läuft aber auf srv5.firma.de. Was passiert?
 + Der Name ftp löst auf die Adresse von firma.de auf, die Verbindung landet beim falschen Server.
 - Der Browser merkt den Fehler und fragt automatisch bei srv5.firma.de nach dem Dienst.
-- Der Eintrag ist ungültig und wird ignoriert.
+- Nichts, ein CNAME verteilt die Anfragen auf alle Server der Domain.
 - Der Eintrag ist ungültig, weil ein CNAME nie auf die Hauptdomain zeigen darf.
 = Ein CNAME ist ein Alias. Er muss auf den richtigen Namen zeigen: `ftp CNAME srv5.firma.de.`
 ? Die Zone enthält `MX 10 mail1.firma.de.`, aber Mails kommen nicht an. Was fehlt am ehesten?
@@ -190,7 +190,7 @@ A: Clients wählen ihren Quellport zufällig aus dem Bereich ab 1024. Nur der Zi
 ? Nach Einführung der TLS-Inspektion zeigt der Browser überall Zertifikatswarnungen. Was hilft?
 + das CA-Zertifikat der Firewall per GPO auf den Clients als vertrauenswürdig verteilen
 - auf jedem aufgerufenen Webserver ein neues Zertifikat der Firewall installieren lassen
-- auf jedem Webserver ein neues Zertifikat installieren
+- die Uhrzeit auf allen Clients neu stellen und danach den Browser neu starten
 - HTTPS an der Firewall sperren und alle Webseiten nur noch über HTTP aufrufen
 = Die Firewall stellt Zertifikate selbst aus. Die Clients kennen ihre CA noch nicht.
 ? Verwaltungs-PCs sollen E-Mails verschlüsselt abrufen und versenden. Welche Zielports gibst du ausgehend frei? (zwei Antworten)
@@ -203,7 +203,7 @@ A: Clients wählen ihren Quellport zufällig aus dem Bereich ab 1024. Nur der Zi
 ? Was unterscheidet einen Reverse Proxy von einer Portweiterleitung?
 + Er nimmt die Verbindung selbst an und kann auf Anwendungsebene prüfen.
 - Er ändert nur Adresse und Portnummer der eingehenden Pakete.
-- Er ändert ausschließlich die Portnummer.
+- Er arbeitet nur mit UDP, eine Portweiterleitung nur mit TCP.
 - Er steht immer auf dem Client und filtert dessen Zugriffe.
 = Portforwarding schreibt nur Adresse und Port um. Der Reverse Proxy baut eine zweite Verbindung zum Server auf.
 
@@ -272,13 +272,13 @@ A: Der VPN-Header kommt noch dazu. Das Paket wird zu groß, muss zerlegt werden 
 = Site-to-Site: Die Gateways bauen den Tunnel, die Clients merken nichts.
 ? Welche Aussage zu IPsec stimmt?
 + Im Tunnelmodus wird das ganze ursprüngliche IP-Paket verpackt.
-- AH verschlüsselt die Nutzdaten.
+- Im Transportmodus bekommt jedes Paket einen zweiten IP-Header.
 - AH verschlüsselt die Nutzdaten, ESP sichert nur die Kopfdaten.
 - IKE überträgt die Nutzdaten, sobald der Tunnel aufgebaut ist.
 = Tunnelmodus: neuer IP-Header außen, Original innen. IKE handelt nur Schlüssel aus. IPsec sitzt auf Schicht 3.
 ? Ein Laptop im VPN erreicht manche Webseiten am Tunnel vorbei, obwohl alles hindurch soll. Der Hotspot bietet IPv4 und IPv6. Was ist die Ursache?
 + Das VPN deckt nur IPv4 ab, IPv6-Verkehr läuft direkt ins Internet.
-- Der Hotspot hat zu wenig Bandbreite.
+- Seiten mit HTTPS laufen nie durch einen VPN-Tunnel.
 - Der Hotspot hat zu wenig Bandbreite für alle Pakete im Tunnel.
 - Der VPN-Server verteilt den Verkehr absichtlich auf zwei Wege.
 = Man nennt das IPv6-Leak. Lösung: IPv6 in den Tunnel aufnehmen oder am Client abschalten.
@@ -557,7 +557,7 @@ A: Unsichere alte Verfahren entfernt, Forward Secrecy immer aktiv, schnellerer H
 ? Warum gilt MD5 für Zertifikate als unsicher?
 + Man kann zwei verschiedene Inhalte mit demselben Hash erzeugen.
 - Man kann aus dem Hash den privaten Schlüssel der CA berechnen.
-- MD5 lässt sich einfach entschlüsseln.
+- MD5-Hashes sind zu lang für heutige Zertifikate.
 - MD5 lässt sich mit dem öffentlichen Schlüssel entschlüsseln.
 = Das ist ein Kollisionsangriff. Hashes kann man nicht „entschlüsseln“, sie sind Einwegfunktionen.
 ? Warum verschlüsselt TLS die Nutzdaten nicht asymmetrisch?

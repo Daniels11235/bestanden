@@ -70,14 +70,14 @@ A: Platten aus einer Charge können denselben Fertigungsfehler haben und fast gl
 = 26 / 4 = 6,5, aufgerundet 7 Datenplatten. Plus 1 Parität, plus 1 Hot-Spare = 9.
 ? Welche Aussage zu RAID 10 mit acht Platten stimmt?
 + Vier Ausfälle sind möglich, wenn jedes Spiegelpaar höchstens eine Platte verliert.
-- Es übersteht immer genau zwei Ausfälle.
+- Mehr als ein Ausfall führt immer zu Datenverlust.
 - Es übersteht immer genau zwei beliebige Ausfälle, egal welche Platten es trifft.
 - Es nutzt 75 % der Kapazität, weil nur jede vierte Platte ein Spiegel ist.
 = Sicher ist nur ein Ausfall. Mehr hängt davon ab, welche Platten es trifft.
 ? In einem RAID 5 mit fünf Platten fällt eine aus. Was passiert?
 + Das System läuft langsamer weiter, bis die Platte ersetzt und der Verbund neu aufgebaut ist.
 - Alle Daten sind verloren, weil auf jeder Platte ein Teil jeder Datei liegt.
-- Es passiert nichts, die Leistung bleibt gleich.
+- Das System steht still, bis eine neue Platte eingebaut ist.
 - Es passiert nichts, die Leistung bleibt auch während des Rebuilds völlig gleich.
 = Der Zustand heißt „degraded“. Fehlende Daten werden bei jedem Zugriff berechnet. Ein weiterer Ausfall wäre das Ende.
 ?~ Ordne Anforderung und Level zu.
@@ -430,7 +430,7 @@ Verwaltete PostgreSQL-Datenbank => PaaS
 + Ressourcen lassen sich bei Lastspitzen kurzfristig zubuchen und danach wieder abgeben.
 - Die Cloud ist insgesamt billiger als eigene Server im Keller zu betreiben.
 - Die Cloud ist moderner, und die meisten Unternehmen nutzen sie heute schon.
-- Alle nutzen heute die Cloud.
+- In der Cloud muss man sich um nichts mehr kümmern, auch nicht um den Datenschutz.
 = Konkret sagen, was und warum. Schlagworte allein sind zu ungenau.
 ? Wer ist bei SaaS dafür verantwortlich, dass ein ausgeschiedener Mitarbeiter keinen Zugang mehr hat?
 + der Kunde

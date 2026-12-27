@@ -71,7 +71,7 @@ A: Sende- und Empfangsfaser vertauscht, Wellenlänge oder Fasertyp passt nicht, 
 ? Was ist bei Glasfaser anders als bei Kupfer?
 + Sie überträgt keinen Strom und stört sich nicht an Magnetfeldern.
 - Sie ist wie Kupfer auf 100 m begrenzt, überträgt aber schneller.
-- Sie versorgt Geräte per PoE.
+- Sie überträgt nur in eine Richtung, der Rückweg braucht Kupfer.
 - Sie versorgt Geräte per PoE mit mehr Leistung als ein Kupferkabel.
 = Licht statt Strom. PoE ist deshalb unmöglich, dafür gibt es keine Störungen durch Motoren oder Leitungen.
 ?~ Ordne die Verkabelungsbereiche zu.
@@ -372,7 +372,7 @@ A: Nur mit gleicher Uhrzeit lassen sich Ereignisse verschiedener Geräte in die 
 ? Welche Ports nutzt SNMP?
 + UDP 161 für Abfragen, UDP 162 für Traps
 - TCP 161 für Abfragen, TCP 162 für Traps
-- UDP 514 für Abfragen
+- TCP 22 für Abfragen, UDP 123 für Traps
 - UDP 514 für Abfragen, UDP 161 für Traps
 = UDP 514 gehört zu Syslog.
 
@@ -536,7 +536,7 @@ ARP-Spoofing => Dynamic ARP Inspection
 = Für jeden Angriff auf Schicht 2 gibt es eine passende Switch-Funktion. DNSSEC sichert die Namensauflösung.
 ? Warum ist VLAN-Hopping möglich, wenn natives VLAN und Standard-VLAN gleich sind?
 + Doppelt getaggte Frames verlieren am ersten Switch den äußeren Tag und landen im anderen VLAN.
-- Alle VLANs teilen sich dann eine IP-Adresse.
+- Der Trunk überträgt dann gar keine Tags mehr, alle Frames landen in VLAN 1.
 - Alle VLANs teilen sich dann dieselbe IP-Adresse und sehen gegenseitig ihren gesamten Verkehr.
 - Spanning Tree fällt in diesem Fall aus, und der Switch leitet jeden Frame an alle Ports weiter.
 = Deshalb ein eigenes, sonst unbenutztes VLAN als natives einstellen.

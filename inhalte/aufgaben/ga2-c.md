@@ -65,7 +65,7 @@ Die Verbindung ist mit TLS verschlüsselt. Erläutere, warum der Router trotzdem
 @teil d | 4 | Erläutern
 Ein Lkw-Terminal hängt über Mobilfunk mit Carrier-Grade NAT am Netz. Erläutere, warum die Zentrale keine Verbindung zum Terminal aufbauen kann, und nenne eine Abhilfe.
 @loesung
-2| Das Terminal hat nur eine private Adresse, die öffentliche gehört dem Provider und wird geteilt. Anfragen von außen haben kein Ziel
+2| Das Terminal hat keine eigene öffentliche Adresse. Sie gehört dem Provider und wird von vielen Kunden geteilt, Anfragen von außen haben kein Ziel
 2| Das Terminal baut selbst einen VPN-Tunnel zur Zentrale auf (oder IPv6, oder feste öffentliche IP buchen)
 @teil e | 7 | IPv6 beurteilen
 Künftig soll Dual Stack eingesetzt werden.

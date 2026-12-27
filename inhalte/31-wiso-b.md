@@ -285,7 +285,7 @@ A: Der Aufsichtsrat
 - GmbH
 - GmbH mit Ratenzahlung
 - KG mit zwei Kommanditisten
-= Die UG geht ab 1 €. OHG ist eine Personengesellschaft mit voller Haftung.
+= Die UG geht ab 1 €. Für eine GmbH sind 25.000 € Stammkapital nötig, mindestens 12.500 € davon bei der Gründung. Die KG ist eine Personengesellschaft.
 ? Eine KG ist zahlungsunfähig. Frau Lang ist Kommanditistin und hat ihre Einlage von 20.000 € voll eingezahlt. Was verliert sie höchstens?
 + ihre Einlage
 - ihr ganzes Privatvermögen
@@ -402,7 +402,7 @@ Zwei Firmen bauen gemeinsam ein Rechenzentrum und trennen sich danach => Arbeits
 ? Welche Folge kann eine Fusion für Beschäftigte haben?
 + Doppelte Abteilungen werden zusammengelegt, Stellen fallen weg.
 - Alle Arbeitsverträge enden automatisch und müssen neu geschlossen werden.
-- Alle Verträge enden automatisch.
+- Der Betriebsrat entfällt und darf nicht neu gewählt werden.
 - Der Kündigungsschutz entfällt für ein Jahr nach dem Zusammenschluss.
 = Bestehende Arbeitsverhältnisse gehen auf das neue Unternehmen über.
 ? Eine Bäckerei zahlt für Marke und Rezepte einer bekannten Kette, bleibt aber selbstständig. Was ist das?
@@ -414,7 +414,7 @@ Zwei Firmen bauen gemeinsam ein Rechenzentrum und trennen sich danach => Arbeits
 ? Wer prüft, ob zwei große IT-Konzerne fusionieren dürfen?
 + das Bundeskartellamt oder die EU-Kommission
 - die IHK am Sitz der größeren Firma
-- das Arbeitsgericht
+- das Bundesverfassungsgericht
 - das Arbeitsgericht auf Antrag der Betriebsräte
 = Bei großen, europaweiten Zusammenschlüssen ist die EU-Kommission zuständig.
 ? Was unterscheidet Outsourcing von Offshoring?
@@ -699,11 +699,11 @@ A: Kernprozess schafft direkt Nutzen für Kunden. Unterstützungsprozess sorgt d
 + Bis 30. Juni sinkt die durchschnittliche Ticketdauer von 8 auf 6 Stunden.
 - Der Support soll in Zukunft deutlich schneller und freundlicher werden.
 - Ab morgen werden alle Tickets sofort und ohne Ausnahme gelöst.
-- Alle Tickets sollen sofort gelöst werden.
+- Bis Jahresende soll der Support besser sein als heute.
 = Messbar, mit Termin und erreichbar.
 ? Welcher Nachteil gehört zum Mehrliniensystem?
 + Anweisungen verschiedener Chefs können sich widersprechen.
-- Es gibt nur einen langen Dienstweg.
+- Das Fachwissen der Vorgesetzten bleibt ungenutzt.
 - Es gibt nur einen langen Dienstweg über alle Ebenen.
 - Jeder Vorgesetzte muss für alle Fachgebiete zuständig sein.
 = Dafür sind die Wege kurz und die Vorgesetzten Spezialisten.
@@ -715,7 +715,7 @@ A: Kernprozess schafft direkt Nutzen für Kunden. Unterstützungsprozess sorgt d
 = Weiterbildung kostet erst einmal Geld.
 ? Was regelt die Ablauforganisation?
 + die Reihenfolge der Schritte bei der Bearbeitung eines Auftrags
-- wer wessen Vorgesetzter ist
+- wie viele Stellen jede Abteilung hat
 - wer wessen Vorgesetzter ist und wer Weisungen erteilen darf
 - welche Rechtsform gilt und wie hoch das Stammkapital ist
 = Prozesse, nicht Hierarchie.

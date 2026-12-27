@@ -52,7 +52,7 @@ Erläutere drei Schutzziele, die ein VPN mit IPsec erreicht, und womit es sie er
 @teil c | 5 | Fehler beheben
 Eine Therapeutin kommt aus dem Hotel-WLAN nicht ins VPN, zu Hause klappt es. Erläutere eine technische Ursache und die passende Lösung.
 @loesung
-3| Das Hotel nutzt NAT. Es verändert Adressen, mit ESP ohne Ports kann der Router nicht umgehen, oder die Integritätsprüfung schlägt fehl
+3| Das Hotel nutzt NAT. ESP hat keine Ports, deshalb kann der Router die Antworten keinem Gerät zuordnen. Mit AH schlägt außerdem die Integritätsprüfung fehl, weil NAT die Adresse ändert
 2| NAT-Traversal aktivieren (IPsec in UDP 4500)
 i| Ebenso richtig: Hotel sperrt die Ports, Lösung TLS-VPN über TCP 443. Oder: MTU zu groß, Lösung MTU verkleinern
 @teil d | 8 | Vergleichen

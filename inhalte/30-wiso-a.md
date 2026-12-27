@@ -334,14 +334,14 @@ A: Für den Streikbeginn meist 75 % Zustimmung, für das Ende meist 25 %
 = Erst nach Ablauf darf wieder gestreikt werden.
 ? Für wen gilt ein nicht allgemeinverbindlicher Tarifvertrag zwingend?
 + für Gewerkschaftsmitglieder in einem tarifgebundenen Betrieb
-- für alle Arbeitnehmer in Deutschland
+- bundesweit für jeden, der eine Arbeit hat
 - für alle Arbeitnehmer der Branche, egal in welchem Betrieb
 - für alle Beschäftigten, sobald ein Betriebsrat gewählt ist
 = Beide Seiten müssen gebunden sein.
 ? Welche Rolle spielt der Staat bei Tarifverhandlungen?
 + Er hält sich heraus, kann aber einen Tarif für allgemeinverbindlich erklären.
 - Er legt die Lohnhöhe fest, wenn sich beide Seiten nicht schnell genug einigen.
-- Er führt die Urabstimmung durch.
+- Er muss jedem Tarifvertrag zustimmen, bevor dieser gilt.
 - Er führt die Urabstimmung durch und zahlt während des Streiks das Streikgeld.
 = Das ist Tarifautonomie. Der gesetzliche Mindestlohn ist eine Untergrenze (ab Januar 2027: 14,60 €).
 

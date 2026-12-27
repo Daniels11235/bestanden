@@ -161,7 +161,7 @@ A: Es erlaubt, in das Verzeichnis zu wechseln und auf Dateien darin zuzugreifen.
 = Das strengere Recht zählt. Lokal am Server dürfte er ändern.
 ? Eine Kollegin wechselt vom Vertrieb in den Einkauf. Was tust du nach AGDLP?
 + sie aus der globalen Gruppe Vertrieb nehmen und in Einkauf aufnehmen
-- alle Ordnerrechte für sie einzeln ändern
+- sie zusätzlich in die Gruppe Einkauf aufnehmen, sonst nichts
 - alle Ordnerrechte für sie persönlich einzeln neu setzen
 - ein neues Benutzerkonto anlegen und das alte löschen
 = Die Rechte hängen an den Gruppen. Vergisst man das Entfernen, sammeln sich Rechte an.
@@ -351,7 +351,7 @@ Protokoll, wer Daten geändert hat => Eingabekontrolle
 ? Was ist ein ISMS?
 + ein geregeltes System aus Regeln und Abläufen für Informationssicherheit
 - ein Programm, das Server regelmäßig auf Viren und Schadsoftware prüft
-- eine Firewall mit Logfunktion
+- ein Gesetz, das Firmen zur Meldung von Angriffen verpflichtet
 - eine Firewall, die Protokolle sammelt und Angriffe automatisch meldet
 = Informationssicherheits-Managementsystem. Es geht um Organisation, nicht um ein Produkt.
 
@@ -409,7 +409,7 @@ A: Mechanisch zerstören nach DIN 66399 durch einen zertifizierten Dienstleister
 F: Was bedeutet Zweckbindung?
 A: Daten dürfen nur für den Zweck genutzt werden, für den sie erhoben wurden. Ist er erfüllt, müssen sie gelöscht werden, wenn keine Aufbewahrungspflicht besteht.
 F: Warum genügt Formatieren vor dem Verkauf einer Festplatte nicht?
-A: Es löscht nur die Verwaltungsinformationen. Die Daten liegen noch da und lassen sich mit einfachen Werkzeugen wiederherstellen.
+A: Die übliche Schnellformatierung löscht nur die Verwaltungsinformationen. Die Daten liegen noch da und lassen sich mit einfachen Werkzeugen wiederherstellen.
 @fragen
 ? Eine Mitarbeiterin schickt eine Kundenliste mit Kontodaten an einen falschen Empfänger. Was ist richtig? (zwei Antworten)
 + den Datenschutzbeauftragten informieren

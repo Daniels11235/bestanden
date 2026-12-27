@@ -290,7 +290,7 @@ A: Kopfgesteuert (while): Bedingung zuerst, vielleicht kein Durchlauf. Fußgeste
 @fragen
 ? `for (int i = 0; i <= 10; i++)` läuft über ein Array mit 10 Elementen. Was passiert?
 + Beim letzten Durchlauf wird auf Index 10 zugegriffen, den es nicht gibt.
-- Das erste Element wird übersprungen.
+- Nichts, zu 10 Elementen gehören die Indizes 0 bis 10.
 - Das erste Element wird übersprungen, weil Arrays bei 1 beginnen.
 - Die Schleife läuft nur neunmal und lässt das letzte Element aus.
 = Gültig sind 0 bis 9. Richtig: `i < 10`.
@@ -573,7 +573,7 @@ A: Windows: Task-Manager oder `taskkill /PID … /F`. Linux: PID mit ps suchen, 
 ? Nach dem Umbau der Partitionen erscheint `grub rescue>`. Was ist die Ursache?
 + GRUB findet seine Dateien nicht mehr am erwarteten Ort.
 - Der Arbeitsspeicher ist defekt und wird nicht erkannt.
-- Das Root-Passwort ist abgelaufen.
+- Der Linux-Kernel ist zu alt für die neue Partition.
 - Das Root-Passwort ist beim Umbau verloren gegangen.
 = Vom Live-System starten und GRUB neu installieren.
 ? Du musst auf 80 Servern dieselbe Einstellung setzen. Was ist am besten?

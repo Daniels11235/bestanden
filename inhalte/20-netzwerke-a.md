@@ -267,7 +267,7 @@ ff02::1 => Multicast
 = IPv6 nutzt Multicast-Gruppen wie ff02::1 (alle Knoten) und ff02::2 (alle Router). So werden nur betroffene Geräte gestört.
 ? Ein Admin sperrt an der Firewall ICMPv6 vollständig. Was ist die Folge?
 + Adressfindung und Pfad-MTU funktionieren nicht mehr richtig.
-- Nichts, ICMPv6 dient nur zum Pingen.
+- Nur die Namensauflösung fällt aus, weil DNS über ICMPv6 läuft.
 - Nichts, ICMPv6 dient wie früher nur zum Pingen von Geräten.
 - IPv6 wechselt automatisch auf ARP und läuft langsamer weiter.
 = Neighbor Discovery, Router Advertisements und „Packet Too Big“ laufen über ICMPv6. Bei IPv6 zerlegen Router keine Pakete mehr.
@@ -515,7 +515,7 @@ A: Es verpackt ESP-Pakete in UDP (Port 4500), damit NAT-Router Ports ändern kö
 + an den verschiedenen Ports, die er nach außen vergeben hat
 - an der MAC-Adresse der PCs, die im Antwortpaket steht
 - an der Sitzungs-ID, die im HTTPS-Inhalt mitgeschickt wird
-- an der Sitzungs-ID im HTTPS-Inhalt
+- gar nicht, die zweite Verbindung wird abgelehnt
 = Der Router setzt für jede Verbindung einen eigenen Quellport und schlägt ihn bei der Antwort in der NAT-Tabelle nach.
 ? Welche Felder ändert ein PAT-Router bei einem Paket vom LAN ins Internet?
 + Quell-IP und Quellport
@@ -533,7 +533,7 @@ A: Es verpackt ESP-Pakete in UDP (Port 4500), damit NAT-Router Ports ändern kö
 + Er hat keine eigene öffentliche IPv4-Adresse, Anfragen von außen kommen nicht an.
 - LTE unterstützt keine verschlüsselten Verbindungen, ein VPN braucht aber welche.
 - CGNAT sperrt grundsätzlich Port 443 für alle ausgehenden Verbindungen des Kunden.
-- CGNAT sperrt grundsätzlich Port 443 ausgehend.
+- Der VPN-Server müsste im selben Subnetz stehen wie sein Handy.
 = Die öffentliche Adresse gehört dem Provider und wird mit anderen Kunden geteilt. Ausweg: IPv6 oder eine gebuchte öffentliche IPv4.
 ? Was trifft auf NAT zu? (zwei Antworten)
 + Interne Adressen sind von außen nicht sichtbar.
