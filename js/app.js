@@ -8,7 +8,7 @@ import * as Y from './sync.js';
 import { ikon, $, blattZu, toast } from './ui.js';
 import { html } from './util.js';
 
-window.PS_VERSION = '1.0.1';
+window.PS_VERSION = '1.0.2';
 const SEITEN = {
   heute: () => A.heute(), lernen: A.lernen, thema: A.thema, ueben: (x) => (x === 'rechnen' ? A.rechnenListe() : A.ueben()), eigene: A.eigene, suche: (q) => A.suche(q ? decodeURIComponent(q) : ''), stand: A.stand, einstellungen: A.einstellungen, sync: A.sync, methode: A.methode, ports: A.ports,
   pruefung: X.uebersicht, aufgaben: X.aufgabenListe, aufgabe: X.aufgabe, simulation: X.simulation, ergebnis: X.ergebnis, originale: X.originale, original: X.original, radar: X.radar, fachgespraech: X.fachgespraech, noten: X.noten, regeln: X.regeln,
@@ -29,7 +29,7 @@ function zeigen(neueSeite) {
   v.innerHTML = r.h; document.title = r.titel === 'Heute' ? 'Prüfstand' : `${r.titel} – Prüfstand`;
   document.querySelectorAll('#leiste a[data-t]').forEach((a) => (a.dataset.t === (TAB[s] || 'heute') ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')));
 }
-addEventListener('hashchange', () => { const neu = location.hash; pos[jetzt] = scrollY; zeitBuchen(); blattZu(); if (!neu.startsWith('#/ports')) A.portsAus(); zeigen(true); const rueck = letzte.at(-2) === neu; if (rueck) letzte.pop(); else letzte.push(neu); window.scrollTo(0, rueck ? pos[neu] || 0 : 0); jetzt = neu; if (!document.body.classList.contains('sitzung')) Y.anstossen(4000); });
+addEventListener('hashchange', () => { if (!bereit) return; const neu = location.hash; pos[jetzt] = scrollY; zeitBuchen(); blattZu(); if (!neu.startsWith('#/ports')) A.portsAus(); zeigen(true); const rueck = letzte.at(-2) === neu; if (rueck) letzte.pop(); else letzte.push(neu); window.scrollTo(0, rueck ? pos[neu] || 0 : 0); jetzt = neu; if (!document.body.classList.contains('sitzung')) Y.anstossen(4000); });
 const letzte = (window.PS_WEG = []); // besuchte Seiten, damit „Fertig“ dorthin zurückführt, wo man herkam
 addEventListener('neuzeigen', () => zeigen());
 
@@ -50,9 +50,10 @@ const tick = () => { const n = Date.now(); if (lernt && puls) acc += Math.min(75
 ['pointerdown', 'keydown', 'scroll'].forEach((e) => addEventListener(e, tick, { passive: true }));
 function zeitBuchen() { if (lernt) tick(); if (acc >= 8) { S.merke('Z', Math.round(acc)); acc = 0; } puls = Date.now(); }
 
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') { zeitBuchen(); S.sichern().catch(() => {}); Y.abgleichen().catch(() => {}); } else { puls = Date.now(); Y.abgleichen().then((n) => { if (n && !document.body.classList.contains('sitzung')) zeigen(); }).catch(() => {}); if (!document.body.classList.contains('sitzung')) zeigen(); } });
-addEventListener('pagehide', () => { zeitBuchen(); S.sichern().catch(() => {}); });
-addEventListener('online', () => Y.abgleichen().catch(() => {}));
+let bereit = false; // vor dem Laden des Lernstands darf nichts gezeichnet oder gebucht werden
+document.addEventListener('visibilitychange', () => { if (!bereit) return; if (document.visibilityState === 'hidden') { zeitBuchen(); S.sichern().catch(() => {}); Y.abgleichen().catch(() => {}); } else { puls = Date.now(); Y.abgleichen().then((n) => { if (n && !document.body.classList.contains('sitzung')) zeigen(); }).catch(() => {}); if (!document.body.classList.contains('sitzung')) zeigen(); } });
+addEventListener('pagehide', () => { if (!bereit) return; zeitBuchen(); S.sichern().catch(() => {}); });
+addEventListener('online', () => bereit && Y.abgleichen().catch(() => {}));
 S.beiAenderung(() => Y.anstossen());
 Y.beiStatus(() => { if (/^#\/(stand|sync)/.test(location.hash) && !$('#blatt').open && document.activeElement?.tagName !== 'INPUT') zeigen(); });
 
@@ -63,7 +64,7 @@ async function los() {
   $('#leiste').innerHTML = html`<div class="marke"><img src="icons/icon-192.png" alt="">Prüfstand</div>${LEISTE.map(([k, t]) => html`<a href="#/${k}" data-t="${k}">${ikon(k)}<span>${t}</span></a>`)}<div class="fuss"><a href="#/einstellungen">${ikon('zahnrad')}<span>Einstellungen</span></a></div>`;
   try { await Promise.all([S.laden(), I.laden()]); }
   catch (e) { console.error(e); $('#sicht').innerHTML = html`<header class="kopf"><h1>Prüfstand konnte nicht starten</h1><p class="unter">${e.message}. Lade die Seite neu. Hilft das nicht, prüf die Internetverbindung.</p></header>`; return; }
-  aussehen(); jetzt = location.hash || '#/heute'; letzte.push(jetzt); zeigen(true); document.documentElement.classList.add('bereit');
+  bereit = true; aussehen(); jetzt = location.hash || '#/heute'; letzte.push(jetzt); zeigen(true); document.documentElement.classList.add('bereit');
   if (!S.reg('gestartet')) { S.setze('gestartet', Date.now()); (await import('./willkommen.js')).willkommen(); }
   Y.abgleichen().then((n) => { if (n && !document.body.classList.contains('sitzung')) zeigen(); }).catch(() => {});
   // Beim Entwickeln stört der Offline-Speicher, dort nur mit ?sw
