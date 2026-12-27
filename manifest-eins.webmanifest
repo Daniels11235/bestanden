@@ -1,0 +1,42 @@
+{
+  "name": "Prüfstand",
+  "short_name": "Prüfstand",
+  "lang": "de",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "description": "Lern-App für die IHK-Abschlussprüfung Teil 2, Fachinformatiker Systemintegration",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "categories": [
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icons/eins-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/eins-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Karten lernen",
+      "url": "./#/karten/heute"
+    },
+    {
+      "name": "Gemischte Fragen",
+      "url": "./#/quiz/gemischt"
+    },
+    {
+      "name": "Prüfung",
+      "url": "./#/pruefung"
+    }
+  ]
+}

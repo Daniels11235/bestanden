@@ -1,0 +1,5 @@
+.DS_Store
+# Persönliches bleibt auf dem Rechner
+privat/
+node_modules/
+*.log
